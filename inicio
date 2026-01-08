@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitt Glitch Archive</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Courier New', monospace; background:#0d0d0d; color:#0ff; overflow-x:hidden; line-height:1.6; }
+  a { color:#0ff; text-decoration:none; }
+
+  h1 { text-align:center; margin:50px 0; font-size:2.5rem; text-shadow:0 0 5px #0ff,0 0 10px #0ff; }
+  h2 { margin:30px 0; text-align:center; font-size:2rem; text-shadow:0 0 5px #0ff,0 0 10px #0ff; }
+
+  ul { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; list-style:none; }
+  li { background:#111; padding:15px; border:2px solid #0ff; transition:0.3s; }
+  li:hover { transform:scale(1.05); box-shadow:0 0 15px #0ff; }
+
+  .menu-btn {
+    position:fixed; top:20px; right:20px; padding:12px 25px; background:#111; border:2px solid #0ff; color:#0ff;
+    font-size:16px; cursor:pointer; z-index:1000; transition:0.3s; text-transform:uppercase; letter-spacing:1px;
+  }
+  .menu-btn:hover { background:#0ff; color:#111; box-shadow:0 0 15px #0ff,0 0 30px #0ff inset; }
+
+  .modal {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95);
+    justify-content:center; align-items:center; z-index:999; overflow:hidden; animation:fadeIn 0.5s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  .modal-content { text-align:center; animation:slideIn 0.5s ease forwards; }
+  @keyframes slideIn { from { transform:translateY(-50px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+  .modal a { display:block; margin:25px 0; font-size:1.8rem; color:#0ff; text-shadow:0 0 5px #0ff,0 0 15px #0ff; transition:all 0.3s ease; }
+  .modal a:hover { color:#ff0; text-shadow:0 0 10px #ff0,0 0 20px #ff0; transform:scale(1.05); }
+
+  .close-btn { position:absolute; top:20px; right:30px; font-size:36px; cursor:pointer; color:#0ff; transition:all 0.3s ease; }
+  .close-btn:hover { color:#ff0; transform:rotate(90deg); }
+
+  .glitch { position:relative; color:#0ff; font-weight:bold; animation:glitchAnim 1.5s infinite; }
+  .glitch::before, .glitch::after { content:attr(data-text); position:absolute; left:0; }
+  .glitch::before { animation:glitchTop 1.5s infinite; color:#f0f; clip:rect(2px,9999px,50px,0); }
+  .glitch::after { animation:glitchBottom 1.5s infinite; color:#0ff; clip:rect(80px,9999px,140px,0); }
+  @keyframes glitchTop {0%{transform:translate(0,-2px);}20%{transform:translate(-2px,0);}40%{transform:translate(2px,-1px);}60%{transform:translate(-1px,1px);}80%{transform:translate(1px,2px);}100%{transform:translate(0,-2px);}}
+  @keyframes glitchBottom {0%{transform:translate(0,2px);}20%{transform:translate(2px,1px);}40%{transform:translate(-2px,0);}60%{transform:translate(1px,-1px);}80%{transform:translate(-1px,-2px);}100%{transform:translate(0,2px);}}
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; padding:20px; }
+  .card { background:#111; border:2px solid #0ff; padding:15px; transition:0.3s; }
+  .card:hover { transform:scale(1.02); box-shadow:0 0 15px #0ff; }
+  .card img { width:100%; height:auto; display:block; }
+  .card iframe { width:100%; height:160px; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<h1 class="glitch" data-text="Kitt Glitch Archive">Kitt Glitch Archive</h1>
+
+<button class="menu-btn" id="openMenu">Menu</button>
+
+<div class="modal" id="menuModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeMenu">&times;</span>
+    <h2 class="glitch" data-text="MENÚ">MENÚ</h2>
+    <a href="#streams">Streams / Portafolio audiovisual</a>
+    <a href="#payload">Payload / Obras</a>
+    <a href="#logs">Logs / Investigación</a>
+    <a href="#nodes">Nodes / Territorio</a>
+    <a href="#processes">Processes / Vida Aplicada</a>
+    <a href="#downloads">Downloads / Objetos digitales</a>
+  </div>
+</div>
+
+<!-- SECCIONES DE PORTAFOLIO -->
+<section id="streams">
+  <h2>Streams / Portafolio audiovisual</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="assets/miniatura1.webp" alt="Obra Glitch 1">
+      <p>Obra Glitch #1 — descripción breve y contexto.</p>
+      <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <img src="assets/miniatura2.webp" alt="Obra Glitch 2">
+      <p>Obra Glitch #2 — descripción breve y contexto.</p>
+      <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID2" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="payload">
+  <h2>Payload / Obras</h2>
+  <p>Aquí tus obras descargables o PDFs.</p>
+</section>
+
+<section id="logs">
+  <h2>Logs / Investigación</h2>
+  <p>Documentación, experimentos, procesos.</p>
+</section>
+
+<section id="nodes">
+  <h2>Nodes / Territorio</h2>
+  <p>Mapa de proyectos, nodos y conexiones.</p>
+</section>
+
+<section id="processes">
+  <h2>Processes / Vida Aplicada</h2>
+  <p>Proyectos de vida aplicada, métodos, rutinas creativas.</p>
+</section>
+
+<section id="downloads">
+  <h2>Downloads / Objetos digitales</h2>
+  <p>Objetos digitales, assets, recursos para compartir.</p>
+</section>
+
+<script>
+const modal = document.getElementById('menuModal');
+document.getElementById('openMenu').addEventListener('click', ()=>modal.style.display='flex');
+document.getElementById('closeMenu').addEventListener('click', ()=>modal.style.display='none');
+window.addEventListener('click', (e)=>{if(e.target===modal) modal.style.display='none';});
+</script>
+
+</body>
+</html>
